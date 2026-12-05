@@ -1,17 +1,14 @@
 import { resumePath, site } from '@/lib/site';
 import portfolio from '@/lib/portfolio.json';
+const facts = [['4+', 'years in automation'], [String(portfolio.projects.length), 'case studies'], ['3', 'PLC platforms']];
+const practices = [['Diagnose', 'Trace the signal path, device to logic.'], ['Verify', 'Test every change before production.'], ['Document', 'Clear notes and verified backups.']];
 export default function Hero() {
-  return <section id="hero" className="hero next-hero" aria-labelledby="hero-title">
-    <span className="hero-watermark" aria-hidden="true">{site.firstName}</span>
-    <div className="hero-content">
-      <p className="hero-eyebrow mono">01 / Automation &amp; Controls</p>
-      <h1 id="hero-title"><span>Building ideas</span><span className="gradient-heading">into experiences<span className="neon-period">.</span></span></h1>
-      <div className="hero-identity"><p>{site.name}</p><span className="mono">{site.title}</span></div>
-      <p className="hero-lead">Building, troubleshooting, and improving industrial automation systems through PLC programming, robotics, machine vision, and controls engineering.</p>
-      <div className="hero-actions"><a className="button button-primary" data-magnetic href="#work">Explore work →</a><a className="button button-ghost" data-magnetic href={resumePath} download>Download résumé ↓</a></div>
-      <div className="telemetry"><div><strong>4+</strong><span className="mono">Years of experience</span></div><div><strong>{portfolio.projects.length.toString().padStart(2, '0')}</strong><span className="mono">Documented projects</span></div></div>
-      <div className="hero-status mono"><i aria-hidden="true" />Open to automation opportunities</div>
-    </div>
-    <div className="hero-bottom mono"><a href="#about">Scroll to inspect ↓</a><span>Automation in motion</span></div>
+  return <section id="top" className="hero wrap" aria-labelledby="hero-title">
+    <p className="eyebrow"><span className="dot" aria-hidden="true" />Open to automation roles · Toronto</p>
+    <h1 id="hero-title">{site.name}<span>{site.title}</span></h1>
+    <p className="lead">I troubleshoot, program and commission automated production lines: PLCs, HMIs, robots and machine vision on Omron, Siemens and Allen-Bradley.</p>
+    <div className="actions"><a className="btn" href="#work">See my work</a><a className="btn btn-ghost" href={resumePath} download>Download résumé</a></div>
+    <dl className="facts">{facts.map(([value, label]) => <div key={label}><dt>{value}</dt><dd>{label}</dd></div>)}</dl>
+    <ul className="practices" aria-label="How I work">{practices.map(([title, text]) => <li key={title}><strong>{title}</strong><span>{text}</span></li>)}</ul>
   </section>;
 }

@@ -2,52 +2,39 @@
   "projects": [
     {
       "id": "cell-troubleshooting",
-      "year": "2025 — Present",
+      "year": "2025 – Present",
       "title": "Injection-Molding Cell Troubleshooting",
-      "summary": "Production support across PLC, vision, robot, sensor and pneumatic layers.",
-      "challenge": "Isolate faults across interconnected PLC, HMI, vision, robot, sensor and pneumatic systems during production support.",
-      "description": "Troubleshoot PLC-controlled injection-molding cells and downstream equipment at Axiom Group. The work follows the complete signal path—from field device and I/O through logic, HMI, robot motion and final machine response.",
-      "outcome": "Supported reliable production recovery, commissioning, I/O verification and controlled sequence changes in live manufacturing environments.",
+      "summary": "Fault-finding on live production cells, from sensor to robot.",
+      "challenge": "Faults that cross PLC, HMI, vision, robot, sensor and pneumatic systems.",
+      "points": [
+        "Trace faults from field device through I/O, logic and HMI.",
+        "Adjust sequences and HMI parameters only after verification.",
+        "Teach Wittmann robot positions and support EOAT changes."
+      ],
+      "outcome": "Supports production recovery, commissioning and controlled sequence changes.",
       "tags": [
         "Omron PLC",
-        "Keyence IV2 / IV3",
+        "Keyence IV2/IV3",
         "Wittmann",
-        "HMI",
         "EOAT"
-      ],
-      "points": [
-        "Diagnose PLC, HMI, robot, vision, sensor and communication faults.",
-        "Modify machine sequences and HMI parameters after systematic verification.",
-        "Teach robot positions and support EOAT, pneumatic gripper and vacuum changes.",
-        "Complete I/O checks, functional testing and production trials."
-      ],
-      "visual": "gallery",
-      "flow": [
-        "Fault reported",
-        "Trace signal",
-        "Correct cause",
-        "Validate production"
       ],
       "gallery": [
         {
           "src": "assets/images/cell-hmi-alarm-diagnostics.jpg",
           "label": "Diagnose",
           "title": "Alarm-Led Diagnosis",
-          "caption": "Use HMI history to identify recurring faults and sequence conditions",
           "alt": "Industrial HMI alarm history used during automation troubleshooting"
         },
         {
           "src": "assets/images/cell-eoat-sensor-array.jpg",
           "label": "Trace",
           "title": "Field-Level Verification",
-          "caption": "Trace sensors, pneumatic circuits and EOAT feedback at the machine",
           "alt": "Industrial end-of-arm tooling with sensors, cables and pneumatic lines"
         },
         {
           "src": "assets/images/cell-control-cabinet.jpg",
           "label": "Control",
           "title": "Control-Layer Inspection",
-          "caption": "Verify PLC, drive, network and I/O status inside the control cabinet",
           "alt": "Industrial electrical control cabinet containing PLC, drives, terminals and relays"
         }
       ]
@@ -56,101 +43,80 @@
       "id": "vision-upgrade",
       "year": "2026",
       "title": "Multi-Camera Vision Inspection Upgrade",
-      "summary": "A complete PLC and machine-vision workflow update from logic review to validation.",
-      "challenge": "Keep the PLC sequence, camera inspection programs and result mapping consistent through a complete vision-system upgrade.",
-      "description": "Upgraded a multi-camera inspection system by reviewing the existing PLC sequence, creating new vision programs, updating inspection-result mapping and testing the complete workflow.",
-      "outcome": "Completed and validated the end-to-end PLC/vision upgrade with clear result handling and reject logic.",
+      "summary": "A vision system upgrade, from PLC logic review to release.",
+      "challenge": "Keep PLC sequence, camera programs and result mapping in sync.",
+      "points": [
+        "Reviewed the existing PLC sequence and interlocks.",
+        "Built new machine-vision inspection programs.",
+        "Remapped camera results to the PLC and tested end to end."
+      ],
+      "outcome": "Upgrade validated end to end, with clear pass and reject handling.",
       "tags": [
         "Machine vision",
-        "PLC ladder",
-        "Result mapping",
-        "Inspection logic"
-      ],
-      "points": [
-        "Analyzed existing PLC logic, sequence conditions and interlocks.",
-        "Created and configured new machine-vision inspection programs.",
-        "Updated camera-result mapping between the vision system and PLC.",
-        "Performed end-to-end testing and troubleshooting before release."
-      ],
-      "visual": "gallery",
-      "flow": [
-        "Trigger part",
-        "Capture image",
-        "Map result",
-        "Pass or reject"
+        "Ladder logic",
+        "Result mapping"
       ],
       "gallery": [
         {
           "src": "assets/images/vision-camera-ring-light.jpg",
           "label": "Capture",
           "title": "Controlled Image Capture",
-          "caption": "Camera and ring illumination establish repeatable inspection conditions",
           "alt": "Industrial vision camera centered inside a circular ring light"
         },
         {
           "src": "assets/images/vision-inspection-interface.jpg",
           "label": "Validate",
           "title": "Inspection Validation",
-          "caption": "Configured tools verify features before results return to the PLC",
           "alt": "Machine-vision inspection software displaying passing inspection tools"
         }
       ]
     },
     {
       "id": "backup-manager",
-      "year": "2026 / V1.3",
+      "year": "2026 · v1.3",
       "title": "Automation Backup Manager",
-      "summary": "A verifiable workflow for PLC, HMI, robot, fixture and vision-system backups.",
-      "challenge": "Organize scattered automation backups into a traceable workflow while preserving original source files.",
-      "description": "Defined and built a desktop tool that standardizes backup naming, folder creation, history and monthly coverage. It creates SHA-256-verified ZIP packages while preserving the original source.",
-      "outcome": "Turns scattered automation files into an organized, searchable and auditable maintenance workflow.",
+      "summary": "A desktop tool I built to organize PLC, HMI, robot and vision backups.",
+      "challenge": "Backups were scattered, inconsistently named and hard to trace.",
+      "points": [
+        "Guided backups with consistent cell, equipment and date naming.",
+        "Monthly view shows missing backups at a glance.",
+        "SHA-256-verified ZIP packages; originals stay untouched."
+      ],
+      "outcome": "Backups are now organized, searchable and auditable.",
       "tags": [
         "Desktop tool",
         "SHA-256",
-        "Traceability",
-        "Backup workflow"
+        "Traceability"
       ],
-      "points": [
-        "Guided package creation with consistent cell, equipment and date naming.",
-        "Monthly status makes missing backups visible at a glance.",
-        "Search and audit history speed up recovery of known versions.",
-        "Storage views show retained versions by equipment and month."
-      ],
-      "visual": "gallery",
       "gallery": [
         {
           "src": "assets/images/abm-1-E2D572356CE4.jpg",
           "label": "Dashboard",
           "title": "Monthly Dashboard",
-          "caption": "Coverage across configured cells and equipment",
           "alt": "Automation Backup Manager monthly dashboard"
         },
         {
           "src": "assets/images/abm-2-ED6D68EF2ED2.jpg",
           "label": "New backup",
           "title": "Guided Backup",
-          "caption": "Package a file or project folder with verification",
           "alt": "Automation Backup Manager new backup screen"
         },
         {
           "src": "assets/images/abm-3-6B7DA2CA6531.jpg",
           "label": "Find",
           "title": "Fast Retrieval",
-          "caption": "Filter and locate verified backups by context",
           "alt": "Automation Backup Manager search screen"
         },
         {
           "src": "assets/images/abm-4-4377E7580AB7.jpg",
           "label": "History",
           "title": "Audit History",
-          "caption": "Review successful, failed and interrupted operations",
           "alt": "Automation Backup Manager audit history"
         },
         {
           "src": "assets/images/abm-5-207518674770.jpg",
           "label": "Storage",
           "title": "Storage Overview",
-          "caption": "Understand retained versions and storage by equipment",
           "alt": "Automation Backup Manager storage overview"
         }
       ]
@@ -158,38 +124,25 @@
     {
       "id": "screw-assembly",
       "year": "2026",
-      "title": "Screw Assembly Controller & PLC Integration",
-      "summary": "Verified batch completion connects a 14-fastener assembly process to fixture release.",
-      "challenge": "Prevent false fixture completion when reverse and retightening operations make a PLC screw count insufficient to verify the finished batch.",
-      "description": "Integrated a Delta Regis CESL824F-ESD screwdriver and BECT832-SSO controller with an Omron CP1H PLC. Connected OK, NG and batch-complete feedback, captured the short completion pulse, and coordinated fixture release with operator status indication.",
-      "outcome": "Completed and tested the PLC modification so fixture release requires the controller’s batch-complete confirmation rather than the PLC count alone.",
+      "title": "Screw Assembly & PLC Integration",
+      "summary": "The fixture releases only when the screwdriver controller confirms the full 14-screw batch.",
+      "challenge": "Reverse and re-tightening made the PLC screw count unreliable.",
+      "points": [
+        "Wired OK, NG and batch-complete signals from a Delta Regis controller to an Omron CP1H.",
+        "Latched the short batch-complete pulse in the PLC.",
+        "Added a Banner K50 status light for operators."
+      ],
+      "outcome": "Fixture release now depends on the controller's confirmation, not the PLC count. Tested.",
       "tags": [
         "Omron CP1H",
         "CX-Programmer",
-        "Delta Regis",
-        "Batch verification",
-        "Banner K50"
-      ],
-      "points": [
-        "Connected controller OK, NG and batch-complete signals to the PLC.",
-        "Captured and retained the short batch-complete pulse for sequence control.",
-        "Addressed false completion associated with reverse and retightening operations.",
-        "Integrated a Banner K50 indicator for operator feedback.",
-        "Tested completion, reset and part-removal conditions."
-      ],
-      "visual": "gallery",
-      "flow": [
-        "Fasten part",
-        "Verify batch",
-        "Latch completion",
-        "Release fixture"
+        "Delta Regis"
       ],
       "gallery": [
         {
           "src": "assets/images/screw-assembly-workflow.svg",
           "label": "Sequence",
           "title": "Verified Batch Completion",
-          "caption": "Functional sequence overview: the controller confirms the batch before the PLC permits fixture release.",
           "alt": "Sequence diagram showing screwdriver feedback, controller batch confirmation, PLC completion latch and fixture release."
         }
       ]
@@ -197,39 +150,25 @@
     {
       "id": "fixture-plc-hmi-integration",
       "year": "2026",
-      "title": "Multi-Model Fixture PLC & HMI Integration",
-      "summary": "Two fixture programs consolidated across sequences, HMI, vision inspection and label printing.",
-      "challenge": "Combine regular production models and screw-station models within one PLC application while resolving address conflicts and limited program memory.",
-      "description": "Combined two existing fixture programs on an Omron CJ2M-CPU31. Integrated model-specific sequences, screw-station controls, torque-completion checks, process interlocks, Omron NB10W HMI screens, Keyence vision inspection and industrial label printing.",
-      "outcome": "Created a consolidated PLC/HMI application and completed production-function testing on selected models, with further model verification performed in stages.",
+      "title": "Multi-Model Fixture PLC & HMI",
+      "summary": "Two fixture programs merged into one Omron CJ2M application.",
+      "challenge": "Address conflicts and limited PLC memory across many models.",
+      "points": [
+        "Integrated model sequences, torque checks, vision and label printing.",
+        "Updated NB10W HMI screens, addresses and alarms.",
+        "Resolved overlapping addresses and fit the program in memory."
+      ],
+      "outcome": "Production-tested on selected models; remaining models verified in stages.",
       "tags": [
         "Omron CJ2M",
-        "CX-Programmer",
         "NB-Designer",
-        "Keyence IV2 / IV3",
-        "Label printing"
-      ],
-      "points": [
-        "Integrated model-specific sequences, torque checks and process interlocks.",
-        "Updated HMI screens, addresses, status indications and alarm messages.",
-        "Verified camera selection and inspection-result mapping between vision systems and the PLC.",
-        "Updated label-printing commands and print conditions.",
-        "Resolved overlapping addresses and optimized the program to fit available PLC memory.",
-        "Tested individual model sequences and troubleshot interactions between inspection, printing and fixture controls."
-      ],
-      "visual": "gallery",
-      "flow": [
-        "Review programs",
-        "Integrate controls",
-        "Resolve conflicts",
-        "Test each model"
+        "Keyence vision"
       ],
       "gallery": [
         {
           "src": "assets/images/fixture-integration-workflow.svg",
           "label": "Integration",
           "title": "Consolidated Fixture Controls",
-          "caption": "Integration overview covering PLC sequences, operator interface, vision feedback and print conditions.",
           "alt": "Integration diagram showing model-specific PLC sequences connected with HMI, vision inspection and label printing, followed by model testing."
         }
       ]
@@ -237,149 +176,120 @@
   ],
   "experience": [
     {
-      "date": "Sep 2025 — Present",
+      "date": "Sep 2025 – Present",
       "current": true,
       "role": "Automation Technician",
-      "company": "Axiom Group Inc. / Aurora, ON",
-      "detail": "Troubleshoot PLC-controlled injection-molding cells; modify Omron PLC logic, HMI parameters and machine sequences; work with Keyence IV2/IV3 vision, Wittmann robot positions and EOAT; support commissioning, I/O verification and production trials.",
+      "company": "Axiom Group Inc.",
+      "location": "Aurora, ON",
+      "summary": "Keep injection-molding cells running: PLC and HMI changes, vision, robots, commissioning and trials.",
       "highlights": [
-        "Troubleshoot PLC-controlled injection-molding cells and downstream equipment across electrical, mechanical, pneumatic, hydraulic and controls systems.",
-        "Modify Omron PLC logic, HMI parameters, machine sequences, vision settings and sensor configurations after systematic verification.",
-        "Support Keyence IV2/IV3 vision systems, Wittmann robot position teaching, EOAT changes, label printers and industrial communications.",
-        "Perform root-cause analysis, I/O checks and corrective actions to restore production and prevent recurring automation faults.",
-        "Commission automation improvements and validate safety conditions, machine sequences and first-pass readiness through production trials."
+        "Troubleshoot electrical, pneumatic, hydraulic and controls faults.",
+        "Modify Omron PLC logic, HMI parameters and Keyence vision settings.",
+        "Commission improvements and validate them in production trials."
       ]
     },
     {
-      "date": "Sep 2022 — Aug 2023",
+      "date": "Sep 2022 – Aug 2023",
       "role": "Application Engineer",
-      "company": "Viraj Electromech / India",
-      "detail": "Developed PLC programs and HMI screens; integrated PLCs, robots, vision, servo drives, VFDs and networks; supported startup, testing and customer acceptance.",
+      "company": "Viraj Electromech",
+      "location": "India",
+      "summary": "Programmed and commissioned PLC and HMI systems on Siemens, Allen-Bradley and Omron.",
       "highlights": [
-        "Developed and commissioned PLC software using Siemens S7-1200, Allen-Bradley Studio 5000 and Omron platforms.",
-        "Designed HMI applications for diagnostics, alarms and machine operation, improving operator visibility during production and service.",
-        "Integrated PLCs with robots, vision systems, servo drives, VFDs and industrial networks across complete automation projects.",
-        "Executed startup, debugging, I/O verification, functional testing and customer acceptance for automated equipment.",
-        "Prepared technical documentation and refined control sequences to improve maintainability and commissioning efficiency."
+        "Integrated PLCs with robots, vision, servo drives, VFDs and networks.",
+        "Built HMI screens for alarms, diagnostics and operation.",
+        "Handled startup, I/O checks and customer acceptance."
       ]
     },
     {
-      "date": "Aug 2021 — Aug 2022",
+      "date": "Aug 2021 – Aug 2022",
       "role": "Service Engineer",
-      "company": "Viraj Electromech / India",
-      "detail": "Provided technical service and troubleshooting of PLC machinery using diagnostics, schematics, multimeters and oscilloscopes; supported breakdowns, maintenance, commissioning and I/O checks.",
+      "company": "Viraj Electromech",
+      "location": "India",
+      "summary": "Restored PLC-controlled machines during breakdowns and service calls.",
       "highlights": [
-        "Troubleshot PLC-controlled industrial machinery and electrical control panels, restoring equipment during breakdowns and service calls.",
-        "Used PLC diagnostics, electrical drawings, multimeters and oscilloscopes to isolate electrical, controls and communication faults.",
-        "Performed preventive and corrective maintenance and supported customers during urgent equipment failures.",
-        "Supported installation, commissioning and testing by verifying I/O signals, sensors, actuators, interlocks and machine sequences."
+        "Isolated faults with PLC diagnostics, drawings, multimeters and oscilloscopes.",
+        "Ran preventive and corrective maintenance.",
+        "Supported installs and commissioning with I/O and interlock checks."
       ]
     },
     {
-      "date": "Nov 2020 — Aug 2021",
+      "date": "Nov 2020 – Aug 2021",
       "role": "Panel Assembler",
-      "company": "Viraj Electromech / India",
-      "detail": "Built and wired control panels per schematics, including PLC hardware, relays, terminals and power supplies; completed wiring verification, electrical checks and functional testing.",
-      "highlights": [
-        "Built and wired industrial control panels from electrical schematics, including PLC hardware, relays, terminals and power supplies.",
-        "Installed and labeled industrial control devices and completed point-to-point wiring verification.",
-        "Performed electrical checks and functional testing before panels were released for machine integration and commissioning."
-      ]
+      "company": "Viraj Electromech",
+      "location": "India",
+      "summary": "Built, wired and tested industrial control panels from schematics.",
+      "highlights": []
     }
   ],
   "capabilities": [
     {
-      "title": "PLC & controls",
+      "title": "PLC",
       "items": [
-        "Omron CJ2M",
+        "Omron CJ2M / CP1H",
         "CX-Programmer",
-        "Omron Sysmac Studio",
-        "Allen-Bradley Studio 5000",
-        "Siemens TIA Portal / S7-1200",
-        "PLC troubleshooting and ladder logic",
-        "Machine sequence modifications"
+        "Sysmac Studio",
+        "Studio 5000",
+        "TIA Portal / S7-1200"
       ]
     },
     {
       "title": "HMI",
       "items": [
-        "Omron NB-Series",
-        "NB-Designer",
-        "Alarm diagnostics",
-        "Operator interfaces",
-        "PLC/HMI program maintenance",
+        "Omron NB / NB-Designer",
         "Siemens HMI",
-        "FactoryTalk View",
-        "Parameter management"
+        "FactoryTalk View"
       ]
     },
     {
-      "title": "Robotics",
+      "title": "Robotics & motion",
       "items": [
         "Wittmann robot teaching",
-        "Robot position adjustments",
-        "End-of-arm tooling",
-        "Motion integration",
-        "Sequence adjustments"
+        "EOAT",
+        "Servo drives & VFDs"
       ]
     },
     {
       "title": "Machine vision",
       "items": [
-        "Keyence IV / IV2 / IV3",
+        "Keyence IV2 / IV3",
         "Keyence CV-X",
-        "Camera setup and PLC interfacing",
-        "Functional and sequence testing"
+        "PLC result mapping"
       ]
     },
     {
-      "title": "Industrial systems",
+      "title": "Field & networks",
       "items": [
-        "Sensors and actuators",
-        "Servo drives and VFDs",
-        "Automated motion systems",
-        "Pneumatic components",
-        "EOAT modification support",
         "EtherNet/IP",
-        "PLC-to-equipment communications",
-        "Electrical troubleshooting",
-        "Barcode readers and industrial label printers",
+        "Sensors & pneumatics",
         "Hydraulics",
-        "Instrumentation",
-        "Multimeters and oscilloscopes",
-        "Wiring verification"
+        "Barcode & label printers"
       ]
     },
     {
-      "title": "Engineering tools",
+      "title": "Practice",
       "items": [
-        "Backup management",
-        "Technical documentation",
-        "Schematics and technical manuals",
-        "PLC diagnostics and I/O",
         "Root-cause analysis",
-        "Equipment startup and production trials",
-        "Customer acceptance support",
-        "Preventive/corrective maintenance",
-        "ISO 9001 / ISO 14001 / ISO 45001 / IATF 16949 manufacturing environments"
+        "Commissioning & I/O checks",
+        "Documentation & backups",
+        "ISO 9001 / IATF 16949 plants"
       ]
     }
   ],
   "education": [
     {
-      "credential": "Advanced Diploma, Electro-Mechanical Engineering Technology: Automation and Robotics",
-      "school": "Centennial College / Toronto, ON",
-      "date": "Jan 2024 — Apr 2025"
+      "credential": "Advanced Diploma, Electro-Mechanical Engineering Technology (Automation & Robotics)",
+      "school": "Centennial College, Toronto",
+      "date": "2024 – 2025"
     },
     {
       "credential": "Bachelor of Electrical Engineering",
-      "school": "Gujarat Technological University / India",
-      "date": "Aug 2017 — Sep 2020"
+      "school": "Gujarat Technological University",
+      "date": "2017 – 2020"
     },
     {
       "credential": "Diploma in Electrical Engineering",
-      "school": "Gujarat Technological University / India",
-      "date": "Aug 2014 — Jun 2017"
+      "school": "Gujarat Technological University",
+      "date": "2014 – 2017"
     }
   ]
 }
