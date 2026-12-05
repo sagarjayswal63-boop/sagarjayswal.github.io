@@ -7,11 +7,31 @@ import type { FactoryHandle } from './scene';
 
 type Status = 'checking' | 'unsupported' | 'off' | 'loading' | 'ready';
 export const FACTORY_EVENT = 'factory3d';
-const capable = () => {
-  if (!matchMedia('(min-width: 900px) and (pointer: fine)').matches) return false;
+export const touchDevice = () => matchMedia('(pointer: coarse)').matches;
+let webgl: boolean | undefined;
+export const capable = () => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
+  const nav = navigator as Navigator & { deviceMemory?: number };
+  if ((nav.hardwareConcurrency ?? 4) < 4 || (nav.deviceMemory ?? 4) < 3) return false;
+  if (webgl === undefined) { try { const gl = document.createElement('canvas').getContext('webgl2'); webgl = !!gl; gl?.getExtension('WEBGL_lose_context')?.loseContext(); } catch { webgl = false; } }
+  return webgl;
 };
+
+function Joystick({ onMove }: { onMove: (x: number, y: number) => void }) {
+  const base = useRef<HTMLDivElement>(null), knob = useRef<HTMLDivElement>(null), pointer = useRef<number | null>(null);
+  const update = (event: React.PointerEvent) => {
+    const rect = base.current!.getBoundingClientRect(), r = rect.width / 2;
+    let x = (event.clientX - rect.left - r) / r, y = (event.clientY - rect.top - r) / r;
+    const len = Math.hypot(x, y); if (len > 1) { x /= len; y /= len; }
+    knob.current!.style.transform = `translate(${x * r * .55}px, ${y * r * .55}px)`;
+    onMove(Math.abs(x) < .12 ? 0 : x, Math.abs(y) < .12 ? 0 : y);
+  };
+  const end = () => { pointer.current = null; knob.current!.style.transform = ''; onMove(0, 0); };
+  return <div ref={base} className="fx-stick" role="presentation"
+    onPointerDown={event => { pointer.current = event.pointerId; base.current!.setPointerCapture(event.pointerId); update(event); }}
+    onPointerMove={event => { if (pointer.current === event.pointerId) update(event); }}
+    onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}><div ref={knob} className="fx-knob" /></div>;
+}
 
 function Panel({ zone }: { zone: string }) {
   const project = portfolio.projects.find(p => p.id === zone);
@@ -36,9 +56,11 @@ function Panel({ zone }: { zone: string }) {
 export default function FactoryExperience() {
   const [status, setStatus] = useState<Status>('checking');
   const [zone, setZone] = useState<string | null>(null);
+  const [closed, setClosed] = useState(false), [touch, setTouch] = useState(false);
   const host = useRef<HTMLDivElement>(null), section = useRef<HTMLElement>(null), handle = useRef<FactoryHandle | null>(null);
 
   useEffect(() => {
+    setTouch(touchDevice());
     const decide = () => setStatus(!capable() ? 'unsupported' : localStorage.getItem('factory3d') === 'off' ? 'off' : 'loading');
     decide();
     const toggle = (event: Event) => { const on = (event as CustomEvent<boolean>).detail; localStorage.setItem('factory3d', on ? 'on' : 'off'); decide(); if (on) requestAnimationFrame(() => section.current?.scrollIntoView({ behavior: 'smooth' })); };
@@ -54,7 +76,7 @@ export default function FactoryExperience() {
       await document.fonts?.ready;
       const { createFactory } = await import('./scene');
       if (cancelled || !host.current) return;
-      try { handle.current = createFactory(host.current, stations, setZone); }
+      try { handle.current = createFactory(host.current, stations, id => { setZone(id); setClosed(false); }, { lite: touchDevice() || innerWidth < 900 }); }
       catch { setStatus('unsupported'); return; }
       observer = new IntersectionObserver(([entry]) => { handle.current?.setRunning(entry.isIntersecting); handle.current?.setInputEnabled(entry.intersectionRatio > .5); }, { threshold: [0, .5, 1] });
       if (section.current) observer.observe(section.current);
@@ -65,12 +87,14 @@ export default function FactoryExperience() {
 
   if (status === 'checking' || status === 'unsupported' || status === 'off') return null;
   const current = stations.find(s => s.id === zone);
-  return <section ref={section} className="factory" aria-label="3D factory tour">
+  const open = !!zone && !closed;
+  return <section ref={section} className={`factory ${touch ? 'is-touch' : ''}`} aria-label="3D factory tour">
     <div ref={host} className="factory-canvas" />
     {status === 'loading' && <p className="factory-loading">Powering up the factory…</p>}
-    <div className="fx-hud fx-top"><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys to drive · <kbd>Space</kbd> to brake</p>
+    <div className="fx-hud fx-top"><p>{touch ? <>Drag the joystick to drive</> : <><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys to drive · <kbd>Space</kbd> to brake</>}</p>
       <div className="fx-actions"><a href="#top">Simple view ↓</a><button type="button" onClick={() => window.dispatchEvent(new CustomEvent(FACTORY_EVENT, { detail: false }))}>Turn off 3D</button></div></div>
-    <nav className="fx-hud fx-bottom" aria-label="Jump to a station"><span>Jump to</span>{stations.map(s => <button type="button" key={s.id} aria-pressed={zone === s.id} onClick={() => { handle.current?.teleport(s.id); (document.activeElement as HTMLElement | null)?.blur(); }}>{s.label}</button>)}</nav>
-    <aside className={`fx-panel ${zone ? 'open' : ''}`} aria-live="polite" aria-label={current ? current.label : 'Station details'}>{zone && <Panel zone={zone} />}</aside>
+    {touch && !open && <Joystick onMove={(x, y) => handle.current?.setStick(x, y)} />}
+    <nav className="fx-hud fx-bottom" aria-label="Jump to a station"><span>Jump to</span>{stations.map(s => <button type="button" key={s.id} aria-pressed={zone === s.id} onClick={() => { handle.current?.teleport(s.id); setClosed(false); (document.activeElement as HTMLElement | null)?.blur(); }}>{s.label}</button>)}</nav>
+    <aside className={`fx-panel ${open ? 'open' : ''}`} aria-live="polite" aria-label={current ? current.label : 'Station details'}>{zone && <><button type="button" className="fx-close" aria-label="Close panel" onClick={() => setClosed(true)}>✕</button><Panel zone={zone} /></>}</aside>
   </section>;
 }

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 export type ZoneId = string;
 export interface StationSpec { id: ZoneId; label: string; sub: string; kind: 'molding' | 'vision' | 'rack' | 'screw' | 'fixture' | 'experience' | 'skills' | 'contact'; x: number; z: number; }
-export interface FactoryHandle { teleport(id: ZoneId): void; dispose(): void; setRunning(running: boolean): void; setInputEnabled(enabled: boolean): void; }
+export interface FactoryHandle { teleport(id: ZoneId): void; dispose(): void; setRunning(running: boolean): void; setInputEnabled(enabled: boolean): void; setStick(x: number, y: number): void; }
 
 const COLORS = { floor: 0xdedbd3, lane: 0xf2c200, accent: 0xc2410c, steel: 0x9ca3af, dark: 0x2b2d31, ink: 0x16161a, white: 0xf7f7f5, green: 0x22c55e, red: 0xef4444, blue: 0x3b82f6 };
 const mat = (color: number, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) => new THREE.MeshStandardMaterial({ color, roughness: .78, metalness: .05, ...extra });
@@ -40,9 +40,10 @@ function cylinder(rt: number, rb: number, h: number, material: THREE.Material, x
 interface Obstacle { x: number; z: number; hw: number; hd: number; }
 interface Prop { mesh: THREE.Object3D; x: number; z: number; vx: number; vz: number; r: number; spin: number; }
 
-export function createFactory(container: HTMLElement, stations: StationSpec[], onZone: (id: ZoneId | null) => void): FactoryHandle {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+export function createFactory(container: HTMLElement, stations: StationSpec[], onZone: (id: ZoneId | null) => void, options: { lite?: boolean } = {}): FactoryHandle {
+  const lite = !!options.lite;
+  const renderer = new THREE.WebGLRenderer({ antialias: !lite, powerPreference: lite ? 'default' : 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, lite ? 1.5 : 1.75));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   container.appendChild(renderer.domElement);
@@ -56,7 +57,7 @@ export function createFactory(container: HTMLElement, stations: StationSpec[], o
   scene.add(new THREE.HemisphereLight(0xffffff, 0xb9b4a8, 1.6));
   const sun = new THREE.DirectionalLight(0xffffff, 2.2);
   sun.position.set(-18, 34, 20); sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(lite ? 1024 : 2048, lite ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -48, right: 48, top: 40, bottom: -40, near: 1, far: 100 });
   sun.shadow.bias = -.0004;
   scene.add(sun, sun.target);
@@ -214,6 +215,7 @@ export function createFactory(container: HTMLElement, stations: StationSpec[], o
 
   const state = { x: 0, z: 19, heading: 0, speed: 0, zone: null as ZoneId | null };
   const keys = new Set<string>();
+  const stick = { x: 0, y: 0 };
   let inputEnabled = true;
   const keyMap: Record<string, string> = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', Space: 'brake' };
   const typing = () => { const el = document.activeElement; return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || (el as HTMLElement).isContentEditable); };
@@ -222,7 +224,8 @@ export function createFactory(container: HTMLElement, stations: StationSpec[], o
   window.addEventListener('keydown', down); window.addEventListener('keyup', up);
   const blur = () => keys.clear(); window.addEventListener('blur', blur);
 
-  const resize = () => { const w = container.clientWidth, h = container.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  const camOffset = new THREE.Vector3(0, 25, 23);
+  const resize = () => { const w = container.clientWidth, h = container.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; const portrait = camera.aspect < 1; camera.fov = portrait ? 52 : 40; camOffset.set(0, portrait ? 30 : 25, portrait ? 24 : 23); camera.updateProjectionMatrix(); };
   const observer = new ResizeObserver(resize); observer.observe(container); resize();
 
   const collide = (x: number, z: number, r: number) => {
@@ -235,14 +238,14 @@ export function createFactory(container: HTMLElement, stations: StationSpec[], o
     return { x: nx, z: nz, hit };
   };
 
-  const camTarget = new THREE.Vector3(), camPos = new THREE.Vector3(state.x, 25, state.z + 23);
+  const camTarget = new THREE.Vector3(), camPos = new THREE.Vector3(state.x, 0, state.z).add(camOffset), camGoal = new THREE.Vector3();
   camera.position.copy(camPos);
   const timer = new THREE.Timer();
   let running = true, raf = 0, elapsed = 0;
 
   const step = (dt: number) => {
-    const forward = (keys.has('up') ? 1 : 0) - (keys.has('down') ? 1 : 0);
-    const turn = (keys.has('left') ? 1 : 0) - (keys.has('right') ? 1 : 0);
+    const forward = Math.max(-1, Math.min(1, (keys.has('up') ? 1 : 0) - (keys.has('down') ? 1 : 0) - stick.y));
+    const turn = Math.max(-1, Math.min(1, (keys.has('left') ? 1 : 0) - (keys.has('right') ? 1 : 0) - stick.x));
     const max = forward < 0 ? 6 : 13;
     state.speed += forward * 26 * dt;
     state.speed *= keys.has('brake') ? Math.pow(.02, dt) : Math.pow(forward ? .55 : .2, dt);
@@ -279,7 +282,7 @@ export function createFactory(container: HTMLElement, stations: StationSpec[], o
     if (zone !== state.zone) { state.zone = zone; onZone(zone); }
 
     camTarget.set(state.x, 0, state.z - 2);
-    camPos.lerp(new THREE.Vector3(state.x, 25, state.z + 23), 1 - Math.pow(.02, dt));
+    camPos.lerp(camGoal.set(state.x, 0, state.z).add(camOffset), 1 - Math.pow(.02, dt));
     camera.position.copy(camPos); camera.lookAt(camTarget);
     sun.position.set(state.x - 18, 34, state.z + 20); sun.target.position.set(state.x, 0, state.z);
   };
@@ -303,12 +306,13 @@ export function createFactory(container: HTMLElement, stations: StationSpec[], o
   return {
     teleport(id) {
       const pad = pads.find(p => p.id === id); if (!pad) return;
-      state.x = pad.x; state.z = pad.z; state.speed = 0;
+      state.x = pad.x; state.z = pad.z; state.speed = 0; stick.x = 0; stick.y = 0;
       const station = stations.find(s => s.id === id)!;
       state.heading = Math.atan2(pad.x - station.x, pad.z - station.z);
     },
     setRunning,
     setInputEnabled(enabled) { inputEnabled = enabled; if (!enabled) keys.clear(); },
+    setStick(x, y) { stick.x = x; stick.y = y; },
     dispose() {
       running = false; cancelAnimationFrame(raf);
       window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); window.removeEventListener('blur', blur);

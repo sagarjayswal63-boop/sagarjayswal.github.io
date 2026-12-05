@@ -185,3 +185,30 @@ kbd { display: inline-block; min-width: 22px; margin-right: 3px; padding: 1px 5p
 .fx-list span { color: #5d5f66; font-size: 14px; }
 .fx-list a { font-weight: 600; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .fx-link { display: inline-block; margin-top: 18px; color: #c2410c; font-weight: 600; text-decoration: none; }
+.fx-close { position: sticky; top: 0; float: right; width: 36px; height: 36px; margin: -8px -8px 0 8px; border: 1px solid #e3e3df; border-radius: 50%; background: #fff; color: #16161a; font-size: 15px; cursor: pointer; z-index: 1; }
+.fx-stick { position: absolute; left: 20px; bottom: 76px; width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,.55); border: 2px solid rgba(22,22,26,.12); backdrop-filter: blur(6px); touch-action: none; display: grid; place-items: center; }
+.fx-knob { width: 54px; height: 54px; border-radius: 50%; background: #c2410c; box-shadow: 0 6px 16px rgba(194,65,12,.4); pointer-events: none; }
+.factory.is-touch .factory-canvas { touch-action: pan-y; }
+@media (max-width: 899px), (pointer: coarse) {
+  .factory { height: calc(100svh - 65px); min-height: 480px; }
+  .fx-hud { left: 12px; right: 12px; }
+  .fx-top { top: 12px; align-items: flex-start; }
+  .fx-top p { font-size: 13px; padding: 7px 12px; }
+  .fx-actions { flex-direction: column; align-items: flex-end; gap: 6px; }
+  .fx-actions a, .fx-actions button, .fx-bottom button { padding: 8px 12px; font-size: 13px; }
+  .fx-bottom { bottom: 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .fx-bottom::-webkit-scrollbar { display: none; }
+  .fx-bottom span { display: none; }
+  .fx-bottom button { flex: none; }
+  .fx-panel { top: auto; left: 12px; right: 12px; bottom: 64px; width: auto; max-height: 58%; padding: 20px; transform: translateY(calc(100% + 80px)); }
+  .fx-panel img { aspect-ratio: 2 / 1; }
+}
+@media (max-width: 899px) and (pointer: fine) { .fx-top p { display: none; } }
+@media (max-height: 520px) and (pointer: coarse) {
+  .factory { min-height: 0; }
+  .fx-top p { display: none; }
+  .fx-actions { flex-direction: row; }
+  .fx-stick { width: 96px; height: 96px; bottom: 58px; }
+  .fx-knob { width: 44px; height: 44px; }
+  .fx-panel { top: 12px; left: auto; bottom: 58px; width: min(380px, 55%); max-height: none; }
+}

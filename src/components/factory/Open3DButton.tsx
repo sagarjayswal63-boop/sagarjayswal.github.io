@@ -1,9 +1,10 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { capable } from './FactoryExperience';
 export default function Open3DButton() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const check = () => setShow(matchMedia('(min-width: 900px) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('has-factory'));
+    const check = () => setShow(capable() && !document.documentElement.classList.contains('has-factory'));
     check(); const observer = new MutationObserver(check); observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     return () => observer.disconnect();
   }, []);
