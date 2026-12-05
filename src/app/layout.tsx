@@ -4,7 +4,7 @@ import './globals.css';
 import { site, asset } from '@/lib/site';
 const pageTitle = `${site.name} | ${site.title}`;
 const socialDescription = 'PLC, HMI, robotics and machine-vision troubleshooting and commissioning. Toronto, ON.';
-const socialImage = `${site.url}assets/images/sagar-jayswal-social-preview-v4.jpg`;
+const socialImage = `${site.url}assets/images/sagar-jayswal-preview-3d.jpg`;
 export const metadata: Metadata = {
   metadataBase: new URL(site.url), title: pageTitle, description: site.description,
   alternates: { canonical: site.url }, icons: { icon: asset('assets/images/favicon.svg') },
