@@ -45,6 +45,7 @@ function Panel({ zone }: { zone: string }) {
       <h3>Problem</h3><p>{project.challenge}</p>
       <h3>What I did</h3><ul>{project.points.map(point => <li key={point}>{point}</li>)}</ul>
       <h3>Result</h3><p>{project.outcome}</p>
+      {'links' in project && Array.isArray(project.links) && <p className="fx-links">{(project.links as { label: string; href: string }[]).map(link => <a key={link.href} href={/^https?:/.test(link.href) ? link.href : asset(link.href)} target="_blank" rel="noopener">{link.label} ↗</a>)}</p>}
       <a className="fx-link" href={`#project-${project.id}`}>See full case study ↓</a>
     </>;
   }

@@ -1,11 +1,19 @@
+import portfolio from '@/lib/portfolio.json';
 import type { StationSpec } from './scene';
+
+// Project numbers follow the order of the projects on the page.
+const no = (id: string) => String(portfolio.projects.findIndex(p => p.id === id) + 1).padStart(2, '0');
+const S = 0; // stations face the camera (south) so screens and labels read the right way
+
 export const stations: StationSpec[] = [
-  { id: 'cell-troubleshooting', kind: 'molding', label: 'Molding Cell', sub: '01 · Fault-finding', x: -24, z: -12 },
-  { id: 'vision-upgrade', kind: 'vision', label: 'Vision Cell', sub: '02 · Inspection upgrade', x: -9, z: -23 },
-  { id: 'backup-manager', kind: 'rack', label: 'Backup Server', sub: '03 · Backup Manager', x: 9, z: -23 },
-  { id: 'screw-assembly', kind: 'screw', label: 'Screw Station', sub: '04 · PLC integration', x: 24, z: -12 },
-  { id: 'fixture-plc-hmi-integration', kind: 'fixture', label: 'Fixture Line', sub: '05 · PLC & HMI', x: 28, z: 10 },
-  { id: 'experience', kind: 'experience', label: 'Experience', sub: 'Since 2020', x: -28, z: 10 },
-  { id: 'skills', kind: 'skills', label: 'Toolkit', sub: 'Skills', x: -12, z: 31 },
-  { id: 'contact', kind: 'contact', label: 'Contact', sub: 'Let’s talk', x: 12, z: 31 },
+  { id: 'shiftsense', kind: 'shiftsense', label: 'ShiftSense', sub: `${no('shiftsense')} · Local-AI handover`, x: -18, z: -24, facing: S },
+  { id: 'shiftsense-3d-plant', kind: 'twin', label: 'Plant Simulation', sub: `${no('shiftsense-3d-plant')} · 3D agents`, x: 0, z: -24, facing: S },
+  { id: 'cell-troubleshooting', kind: 'molding', label: 'Molding Cell', sub: `${no('cell-troubleshooting')} · Fault-finding`, x: -26, z: 27, facing: S },
+  { id: 'vision-upgrade', kind: 'vision', label: 'Vision Cell', sub: `${no('vision-upgrade')} · Inspection upgrade`, x: 0, z: 27, facing: S },
+  { id: 'backup-manager', kind: 'rack', label: 'Control Room', sub: `${no('backup-manager')} · Backup Manager`, x: -36, z: 0, facing: S },
+  { id: 'screw-assembly', kind: 'screw', label: 'Screw Station', sub: `${no('screw-assembly')} · PLC integration`, x: 36, z: 0, facing: S },
+  { id: 'fixture-plc-hmi-integration', kind: 'fixture', label: 'Fixture Line', sub: `${no('fixture-plc-hmi-integration')} · PLC & HMI`, x: 26, z: 27, facing: S },
+  { id: 'experience', kind: 'experience', label: 'Career Path', sub: '2020 → today', x: -38, z: -24, facing: S },
+  { id: 'skills', kind: 'skills', label: 'Toolkit', sub: 'Skills', x: 18, z: -24, facing: S },
+  { id: 'contact', kind: 'contact', label: 'Contact', sub: 'Let’s talk', x: 37, z: -24, facing: S },
 ];

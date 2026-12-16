@@ -317,18 +317,13 @@
   ],
   "capabilities": [
     {
-      "title": "PLC",
+      "title": "PLC & HMI",
       "items": [
         "Omron CJ2M / CP1H",
         "CX-Programmer",
         "Sysmac Studio",
         "Studio 5000",
-        "TIA Portal / S7-1200"
-      ]
-    },
-    {
-      "title": "HMI",
-      "items": [
+        "TIA Portal / S7-1200",
         "Omron NB / NB-Designer",
         "Siemens HMI",
         "FactoryTalk View"
@@ -357,6 +352,16 @@
         "Sensors & pneumatics",
         "Hydraulics",
         "Barcode & label printers"
+      ]
+    },
+    {
+      "title": "Software & AI",
+      "items": [
+        "Python",
+        "SQLite & Streamlit",
+        "Local LLMs (Ollama)",
+        "JavaScript / Three.js",
+        "pytest & Playwright"
       ]
     },
     {

@@ -79,7 +79,7 @@
 
       <section>
         <h2>Professional Summary</h2>
-        <p class="summary">Automation and controls professional with 4+ years of experience programming, commissioning and troubleshooting PLC-controlled manufacturing systems. Hands-on with Omron, Siemens and Allen-Bradley platforms, HMIs, industrial robotics, machine vision, motion, pneumatics, hydraulics and industrial networks. Known for structured fault isolation, safe commissioning, clear documentation and production-focused improvements.</p>
+        <p class="summary">Automation and controls professional with 4+ years of experience programming, commissioning and troubleshooting PLC-controlled manufacturing systems. Hands-on with Omron, Siemens and Allen-Bradley platforms, HMIs, industrial robotics, machine vision, motion, pneumatics, hydraulics and industrial networks. Known for structured fault isolation, safe commissioning, clear documentation and production-focused improvements. Also builds software for the plant floor, including a local-AI shift handover assistant and a 3D plant simulation.</p>
       </section>
 
       <section>
@@ -91,6 +91,7 @@
           <dt>Robotics &amp; Vision</dt><dd>Wittmann robots, Keyence IV2/IV3, camera setup, result mapping, sensor integration and EOAT</dd>
           <dt>Motion &amp; Field</dt><dd>Servo drives, VFDs, pneumatics, hydraulics, I/O verification, sensors and actuators</dd>
           <dt>Electrical</dt><dd>Control panels, schematics, instrumentation, multimeters, oscilloscopes and wiring verification</dd>
+          <dt>Software &amp; AI</dt><dd>Python, SQLite, Streamlit, local LLMs (Ollama), JavaScript / Three.js, pytest and Playwright testing</dd>
           <dt>Standards</dt><dd>ISO 9001, ISO 14001, ISO 45001 and IATF 16949 manufacturing environments</dd>
         </dl>
       </section>
@@ -146,6 +147,8 @@
 
       <section>
         <h2>Selected Technical Projects</h2>
+        <div class="project"><h3>ShiftSense: AI Shift Handover Assistant</h3><p>Built a local-AI end-of-shift assistant for injection-molding technicians. It interviews the technician, uses Python rules to flag every temporary fix and safety bypass, runs a live alarm board from one read-only signal per machine and drafts the handover. Runs offline on one laptop; 39 of 40 test notes fully correct.</p><p class="project-meta">Python · Streamlit · SQLite · Local LLM · pytest · github.com/sagarjayswal63-boop/ShiftSense</p></div>
+        <div class="project"><h3>ShiftSense 3D Plant Simulation</h3><p>Built a browser 3D injection-molding plant where simulated technicians, a manager and a plant head respond to alarms and run a seasonal business: orders, budget, staffing and yearly reviews, with optional AI reasoning.</p><p class="project-meta">JavaScript · Three.js · Agent simulation · Live demo on portfolio</p></div>
         <div class="project"><h3>Multi-Camera Vision Inspection Upgrade</h3><p>Reviewed the existing PLC sequence, created and configured new inspection programs, updated camera-result mapping and validated pass/reject handling through end-to-end testing.</p><p class="project-meta">Machine vision · PLC ladder · Result mapping · Inspection logic</p></div>
         <div class="project"><h3>Automation Backup Manager</h3><p>Built a desktop workflow for PLC, HMI, robot, fixture and vision backups with standardized naming, searchable history, monthly coverage and SHA-256 package verification.</p><p class="project-meta">Desktop application · Traceability · SHA-256 · Maintenance workflow</p></div>
       </section>
