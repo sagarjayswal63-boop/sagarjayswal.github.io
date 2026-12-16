@@ -87,6 +87,9 @@ main:focus { outline: none; }
 .project-facts li::before, .job-points li::before { content: ''; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
 .tags li { padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: 500 12px/1.4 var(--mono); }
+.project-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.project-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; }
+.project-links a:hover, .project-links a:focus-visible { background: var(--accent); color: var(--bg); }
 .gallery-main { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
 .gallery-main img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
 .thumbs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }

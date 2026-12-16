@@ -1,6 +1,100 @@
 {
   "projects": [
     {
+      "id": "shiftsense",
+      "year": "2026",
+      "title": "ShiftSense: AI Shift Handover Assistant",
+      "summary": "A local-AI assistant that turns end-of-shift notes into handovers, live alarms and machine history.",
+      "challenge": "Shift reports lose the downtime, causes and temporary fixes the next shift needs.",
+      "points": [
+        "A local AI reads the notes; Python rules catch every temporary fix and safety bypass.",
+        "Live board from one read-only alarm signal per machine, with escalation and help calls.",
+        "Runs on one laptop: no cloud, PIN logins, roles and an audit log."
+      ],
+      "outcome": "39 of 40 practice notes fully correct, and every temporary fix caught, in local tests.",
+      "tags": [
+        "Python",
+        "Streamlit",
+        "Local AI",
+        "SQLite"
+      ],
+      "gallery": [
+        {
+          "alt": "ShiftSense live board with escalated, waiting and in-progress machine alarms",
+          "label": "Live board",
+          "src": "assets/images/shiftsense-live-board.jpg",
+          "title": "Live Alarm Board"
+        },
+        {
+          "alt": "ShiftSense plant overview with downtime, open items and a machine status grid",
+          "label": "Machines",
+          "src": "assets/images/shiftsense-machines.jpg",
+          "title": "Plant Overview"
+        },
+        {
+          "alt": "ShiftSense simulation page with agent technicians working on machine alarms",
+          "label": "Simulation",
+          "src": "assets/images/shiftsense-agent-simulation.jpg",
+          "title": "Agent Simulation"
+        }
+      ],
+      "links": [
+        {
+          "label": "View code on GitHub",
+          "href": "https://github.com/sagarjayswal63-boop/ShiftSense"
+        }
+      ]
+    },
+    {
+      "id": "shiftsense-3d-plant",
+      "year": "2026",
+      "title": "ShiftSense 3D Plant Simulation",
+      "summary": "A browser 3D plant where simulated technicians, a manager and a plant head run a seasonal business.",
+      "challenge": "Show how alarm response, staffing and maintenance budget change uptime and profit.",
+      "points": [
+        "Three.js plant with 30 to 50 machines, technicians, offices, forklift and live KPIs.",
+        "Seasonal car-parts orders, budget, hiring and yearly reviews, with optional Claude reasoning.",
+        "A fast mode runs one year per minute so growth and staffing choices show quickly."
+      ],
+      "outcome": "Staffing, maintenance and reward decisions play out over years in a few minutes.",
+      "tags": [
+        "Three.js",
+        "JavaScript",
+        "Simulation",
+        "AI agents"
+      ],
+      "gallery": [
+        {
+          "alt": "3D injection moulding plant floor with machines, technicians and status lights",
+          "label": "Plant floor",
+          "src": "assets/images/shiftsense-3d-plant-floor.jpg",
+          "title": "Live 3D Plant"
+        },
+        {
+          "alt": "Close-up of a simulated technician fixing a stopped machine in the 3D plant",
+          "label": "Alarm",
+          "src": "assets/images/shiftsense-3d-alarm.jpg",
+          "title": "Technician on an Alarm"
+        },
+        {
+          "alt": "Year-end review screen ranking technicians with bonus and raise choices",
+          "label": "Review",
+          "src": "assets/images/shiftsense-3d-year-review.jpg",
+          "title": "Yearly Review"
+        }
+      ],
+      "links": [
+        {
+          "label": "Open the live demo",
+          "href": "assets/demos/shiftsense-plant/"
+        },
+        {
+          "label": "View code on GitHub",
+          "href": "https://github.com/sagarjayswal63-boop/ShiftSense/tree/main/plant-3d"
+        }
+      ]
+    },
+    {
       "id": "cell-troubleshooting",
       "year": "2025 – Present",
       "title": "Injection-Molding Cell Troubleshooting",
